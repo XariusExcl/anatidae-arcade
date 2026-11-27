@@ -150,21 +150,23 @@ const template = () => {
     });
 
     const input = {
-      up: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad.axes[1] == 1 }},
-      down: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad.axes[1] == -1 }},
-      left: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad.axes[0] == -1 }},
-      right: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad.axes[0] == 1 }},
-      validate: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad.buttons[0].pressed }},
-      cancel: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad.buttons[1].pressed }}
+      up: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad?.axes?.[1] < -0.5 }},
+      down: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad?.axes?.[1] > 0.5 }},
+      left: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad?.axes?.[0] < -0.5 }},
+      right: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad?.axes?.[0] > 0.5 }},
+      validate: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad?.buttons?.[0]?.pressed === true }},
+      cancel: { state: false, justPressed: false, justReleased: false, bind: () => { return gamepad?.buttons?.[1]?.pressed === true }}
     };
     const pollGamepad = () =>
     {
       if (gamepad == null) return;
+      gamepad = navigator.getGamepads()[gamepad.index] ?? gamepad;
 
       Object.values(input).forEach((value) => {
         const bind = value.bind();
         if (value.state != bind) {
-          value.state = value.justPressed = bind;
+          value.state = bind;
+          value.justPressed = bind;
           value.justReleased = !bind;
         }
         else
