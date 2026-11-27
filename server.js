@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import template from './src/template.js';
-import config from './config.js';
+import packageInfo from './package.json' with { type: "json" };
 import fs from "fs";
 
 const rudeNames = ["ASS", "FUC", "FUK", "FUQ", "FCK", "COK", "DIC", "DIK", "DIQ", "DIX", "DCK", "PNS", "PSY", "FAG", "FGT", "NGR", "NIG", "CNT", "SHT", "CUM", "CLT", "JIZ", "JZZ", "GAY", "GEI", "GAI", "VAG", "VGN", "FAP", "PRN", "JEW", "PUS", "TIT", "KYS", "KKK", "SEX", "SXX", "XXX", "NUT", "LSD", "ORL", "ANL", "PD", "SLP", "CON", "BIT", "NTM", "FDP", "ZOB", "CUL", "DTC", "BBC"];
@@ -329,5 +329,5 @@ app.post('/api/nameValid', (req, res) => {
   return;
 });
 
-app.listen(config.port);
-console.log(`👾 Anatidae-server(v${config.version}) listening on port ${config.port}.`);
+app.listen(3000);
+console.log(`👾 Anatidae-server(v${packageInfo.version}) listening on port 3000.`);
